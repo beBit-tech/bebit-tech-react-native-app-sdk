@@ -11,7 +11,8 @@ The wrapper is verified with these React Native versions:
 | React Native | Architecture | Android Gradle Plugin | Kotlin Gradle Plugin |
 | --- | --- | --- | --- |
 | 0.76.5 | Old and new | 8.6.0 | 2.0.21 |
-| 0.72.4 | Old | 7.4.2 | 1.7.22 |
+| 0.72.4, Java-only app module | Old | 7.4.2 | 1.7.22 |
+| 0.72.4, app module with Kotlin code | Old | 7.4.2 | 2.0.21 |
 
 ##### Upgrading to 1.1.6
 
@@ -36,6 +37,26 @@ Version 1.1.6 uses native SDK 1.1.1 on Android and iOS. On Android, the wrapper 
    Without this line, the build fails at `:app:mergeExtDexDebug` with a `NullPointerException` in D8 when D8 processes `webkit-1.16.0`. An app on Android Gradle Plugin 8.6.0 builds without this line.
 
 3. If your app module contains Kotlin code (the React Native 0.73 and later template uses `MainApplication.kt`), use Kotlin Gradle Plugin 2.0 or later. WebKit 1.16.0 depends on Kotlin standard library 2.1.20, and an older Kotlin compiler reports incompatible Kotlin metadata. If your app module contains only Java code, as in the React Native 0.72 template, you do not need to change the Kotlin version.
+
+   Do not add the `-Xskip-metadata-version-check` compiler flag that the Kotlin error message suggests. With this flag, the Kotlin 1.8 compiler stops with an internal error.
+
+   If you cannot upgrade the Kotlin Gradle Plugin, you can pin the Kotlin standard library to 1.8.22 in `android/build.gradle`:
+
+   ```groovy
+   allprojects {
+       configurations.all {
+           resolutionStrategy.eachDependency { details ->
+               if (details.requested.group == 'org.jetbrains.kotlin' && details.requested.name.startsWith('kotlin-stdlib')) {
+                   details.useVersion('1.8.22')
+               }
+           }
+       }
+   }
+   ```
+
+   We do not recommend this setting. WebKit 1.16.0 is built for Kotlin standard library 2.1.20. With the pinned library on React Native 0.72.4 and Kotlin Gradle Plugin 1.8.0, we verified only SDK initialization, event tracking, and popups.
+
+   If your app module contains only Java code, the release build can print `Module was compiled with an incompatible version of Kotlin` for `kotlin-stdlib-2.1.20` during `:app:lintVitalAnalyzeRelease`. The build succeeds. Ignore these messages.
 
 4. Rebuild the Android app.
 
