@@ -1,5 +1,7 @@
+// When the podspec does not set the version, sdkVersion returns an empty string
+// and the native SDK leaves bebit-rn-sdk-version out of the payload.
 #ifndef OSG_RN_SDK_VERSION
-#define OSG_RN_SDK_VERSION unknown
+#define OSG_RN_SDK_VERSION
 #endif
 #define OSG_STRINGIFY_VALUE(value) #value
 #define OSG_STRINGIFY(value) OSG_STRINGIFY_VALUE(value)
