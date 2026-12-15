@@ -14,9 +14,9 @@ The wrapper is verified with these React Native versions:
 | 0.72.4, Java-only app module | Old | 7.4.2 | 1.7.22 |
 | 0.72.4, app module with Kotlin code | Old | 7.4.2 | 2.0.21 |
 
-##### Upgrading to 1.1.6
+##### Upgrading to 1.2.0
 
-Version 1.1.6 uses native SDK 1.1.1 on Android and iOS. On Android, the wrapper now includes `androidx.webkit:webkit:1.16.0` and `androidx.lifecycle:lifecycle-process:2.7.0`.
+Version 1.2.0 uses native SDK 1.1.1 on Android and iOS. On Android, the wrapper now includes `androidx.webkit:webkit:1.16.0` and `androidx.lifecycle:lifecycle-process:2.7.0`.
 
 ###### Android
 
@@ -37,6 +37,21 @@ Version 1.1.6 uses native SDK 1.1.1 on Android and iOS. On Android, the wrapper 
    Without this line, the build fails at `:app:mergeExtDexDebug` with a `NullPointerException` in D8 when D8 processes `webkit-1.16.0`. An app on Android Gradle Plugin 8.6.0 builds without this line.
 
 3. If your app module contains Kotlin code (the React Native 0.73 and later template uses `MainApplication.kt`), use Kotlin Gradle Plugin 2.0 or later. WebKit 1.16.0 depends on Kotlin standard library 2.1.20, and an older Kotlin compiler reports incompatible Kotlin metadata. If your app module contains only Java code, as in the React Native 0.72 template, you do not need to change the Kotlin version.
+
+   To change the Kotlin Gradle Plugin version, edit `android/build.gradle`. Set `kotlinVersion`, and add the version to the `kotlin-gradle-plugin` classpath line:
+
+   ```groovy
+   buildscript {
+       ext {
+           kotlinVersion = "2.0.21"
+       }
+       dependencies {
+           classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+       }
+   }
+   ```
+
+   If the classpath line has no version, React Native selects the Kotlin Gradle Plugin version, and `kotlinVersion` alone does not change the compiler. We verified this on React Native 0.76.5: with only `kotlinVersion` set, `:app:compileDebugKotlin` still fails.
 
    Do not add the `-Xskip-metadata-version-check` compiler flag that the Kotlin error message suggests. With this flag, the Kotlin 1.8 compiler stops with an internal error.
 
