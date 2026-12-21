@@ -16,7 +16,7 @@ The wrapper is verified with these React Native versions:
 
 ##### Upgrading to 1.2.0
 
-Version 1.2.0 uses native SDK 1.1.1 on Android and iOS. On Android, the wrapper now includes `androidx.webkit:webkit:1.16.0` and `androidx.lifecycle:lifecycle-process:2.7.0`.
+Version 1.2.0 uses native SDK 1.1.2-beta.0 on Android and iOS. On iOS, the wrapper now contains `OmniSegmentKit.xcframework` and no longer depends on the `OmniSegmentKit` pod. On Android, the wrapper now includes `androidx.webkit:webkit:1.16.0` and `androidx.lifecycle:lifecycle-process:2.7.0`.
 
 ###### Android
 
@@ -78,8 +78,9 @@ Version 1.2.0 uses native SDK 1.1.1 on Android and iOS. On Android, the wrapper 
 ###### iOS
 
 1. In `ios/Podfile`, set `platform :ios` to `'13.0'` or later.
-2. Run `pod install`. If `Podfile.lock` still pins an older OmniSegmentKit version, run `pod update OmniSegmentKit`.
-3. Rebuild the iOS app.
+2. If `ios/Podfile` contains a `pod 'OmniSegmentKit'` line, remove the line. The wrapper contains the framework, and a second copy causes duplicate symbols.
+3. Run `pod install`. CocoaPods removes the `OmniSegmentKit` pod from `Podfile.lock`.
+4. Rebuild the iOS app. Keep `#import <OmniSegmentKit/OmniSegmentKit-Swift.h>` in `AppDelegate`. The import does not change.
 
 ### Step 1 - Adding the wrapper
 

@@ -14,9 +14,13 @@ Pod::Spec.new do |s|
   s.platforms    = { :ios => "13.0" }
   s.source       = { :path => '.' }
 
-  s.source_files = "ios/**/*.{h,m,mm,swift}"
+  s.source_files = "ios/*.{h,m,mm,swift}"
 
-  s.dependency 'OmniSegmentKit', '~> 1.1.1'
+  # The native iOS SDK ships inside this package. CocoaPods Trunk stopped accepting new versions
+  # on 2026-12-02, so the package can no longer depend on the OmniSegmentKit pod.
+  # To update the framework, run scripts/update-ios-sdk.sh <version>.
+  s.vendored_frameworks = "ios/Frameworks/OmniSegmentKit.xcframework"
+  s.frameworks = "AdSupport", "WebKit"
 
   # +[BebitTechReactNativeAppSdk sdkVersion] returns this value to the native iOS SDK.
   sdk_version_xcconfig = {

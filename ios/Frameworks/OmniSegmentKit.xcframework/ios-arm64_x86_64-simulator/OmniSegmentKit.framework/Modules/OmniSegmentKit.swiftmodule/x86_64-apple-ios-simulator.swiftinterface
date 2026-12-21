@@ -1,0 +1,269 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
+// swift-module-flags: -target x86_64-apple-ios12.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name OmniSegmentKit
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
+import AdSupport
+import Combine
+import Foundation
+import Swift
+import UIKit
+import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@available(iOS 13, *)
+@objc public enum OSGBannerContentStatus : Swift.Int {
+  case content
+  case noContent
+  case failed
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  @available(iOS 13, *)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@available(iOS 13, *)
+@objc public enum OSGBannerContentErrorCode : Swift.Int {
+  case invalidArgument
+  case notInitialized
+  case network
+  case timedOut
+  case invalidContent
+  case `internal`
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  @available(iOS 13, *)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc @_hasMissingDesignatedInitializers @available(iOS 13, *)
+@objcMembers final public class OSGBannerContentError : ObjectiveC.NSObject {
+  @objc final public let code: OmniSegmentKit.OSGBannerContentErrorCode
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @available(iOS 13, *)
+@objcMembers final public class OSGBannerContentResult : ObjectiveC.NSObject {
+  @objc final public let status: OmniSegmentKit.OSGBannerContentStatus
+  @objc final public let delivery: OmniSegmentKit.OSGBannerContentDelivery?
+  @objc final public let error: OmniSegmentKit.OSGBannerContentError?
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @available(iOS 13, *)
+@objcMembers final public class OSGBannerRequest : ObjectiveC.NSObject {
+  @objc final public func cancel()
+  @objc deinit
+}
+@objc @_hasMissingDesignatedInitializers @available(iOS 13, *)
+@objcMembers final public class OSGBannerContentDelivery : ObjectiveC.NSObject {
+  @objc final public let contentJSON: Swift.String
+  @objc final public func reportDisplayed()
+  @objc final public func reportClicked()
+  @objc final public func reportClosed()
+  @objc deinit
+}
+@objc public class OSGProduct : ObjectiveC.NSObject {
+  @objc public var price: Foundation.NSNumber?
+  @objc public var category: Swift.String?
+  @objc public var brand: Swift.String?
+  @objc public var quantity: Foundation.NSNumber?
+  @objc public var variant: Swift.String?
+  @objc public var sku: Swift.String?
+  @objc public var position: Foundation.NSNumber?
+  @objc public init(id: Swift.String, name: Swift.String)
+  @objc public func appendAttribute(_ key: Swift.String, value: Any)
+  @objc public func appendAttributes(_ attrs: [Swift.String : Any])
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @available(iOS 13, *)
+@objc public class OmniSegment : ObjectiveC.NSObject {
+  @objc(initialize:withTid:) public static func initialize(_ key: Swift.String, tid: Swift.String)
+  @objc public static func enableDebugLogs(_ enable: Swift.Bool = true)
+  @objc public static func login(uid: Swift.String)
+  @objc public static func logout()
+  @objc public static func setFCMToken(_ token: Swift.String)
+  @objc public static func setCurrentPage(_ pageId: Swift.String)
+  @discardableResult
+  @objc(requestBannerContentWithPageKey:bannerKey:completion:) public static func requestBannerContent(pageKey: Swift.String, bannerKey: Swift.String, completion: @escaping (OmniSegmentKit.OSGBannerContentResult) -> Swift.Void) -> OmniSegmentKit.OSGBannerRequest
+  @objc public static func trackEvent(_ event: OmniSegmentKit.OSGEvent)
+  @objc public static func setBundleId(_ id: Swift.String)
+  @objc public static func setAppName(_ name: Swift.String)
+  @objc public static func setBundleVersion(_ version: Swift.String)
+  @objc public static func setDeviceId(_ id: Swift.String)
+  @objc public static func setUid(uid: Swift.String)
+  @objc public static func clearUid()
+  @objc public static func setWebViewLocation(_ location: Swift.String)
+  @objc public static func resetWebViewLocation()
+  @objc public static func setPopupRedirectCallback(_ callback: @escaping (Swift.String) -> Swift.Void)
+  @objc public static func handleNotification(userInfo: [Swift.AnyHashable : Any], isUserClicked: Swift.Bool = false)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@available(iOS 13, *)
+extension OmniSegmentKit.OmniSegment {
+  @objc dynamic public func changeEventApiEndpoint(_ endpoint: Swift.String)
+  @available(*, deprecated, renamed: "changeAppPopupServiceURL(_:)")
+  @objc dynamic public func changeBackgroundServiceURL(_ url: Swift.String)
+  @objc dynamic public func changeAppPopupServiceURL(_ url: Swift.String)
+  @objc dynamic public func changeAppBannerServiceURL(_ url: Swift.String)
+  @objc dynamic public func changeApiHost(_ host: Swift.String)
+}
+public enum OSGEventSource : Swift.String {
+  case app, web
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum OSGEventHitType : Swift.String {
+  case pageView, event
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum OSGEventAction : Swift.String {
+  case addToCart
+  case removeFromCart
+  case checkout
+  case refund
+  case search
+  case formFillOut
+  case viewContent
+  case purchase
+  case addToWishlist
+  case completeRegistration
+  case clickProduct
+  case webPopupImpression
+  case webPopupClick
+  case webPopupInteraction
+  case webPopupClose
+  case webPopupCloseByOverlay
+  case webPopupDismissByUrlChange
+  case webBannerImpression
+  case webBannerClick
+  case webBannerClose
+  case appOpen
+  case login
+  case logout
+  case appUnsubscribe
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum OSGEventCategory : Swift.String {
+  case clickFooter
+  case viewContent
+  case ecommerce
+  case completeRegistration
+  case sort
+  case filter
+  case clickMenu
+  case search
+  case formFillOut
+  case webPopup
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc public class OSGEvent : ObjectiveC.NSObject {
+  public typealias Source = OmniSegmentKit.OSGEventSource
+  public typealias HitType = OmniSegmentKit.OSGEventHitType
+  public typealias Action = OmniSegmentKit.OSGEventAction
+  public typealias Category = OmniSegmentKit.OSGEventCategory
+  @objc public var userId: Swift.String?
+  @objc public var deviceId: Swift.String
+  @objc public var bundleId: Swift.String
+  @objc public var bundleVersion: Swift.String
+  @objc public var appName: Swift.String
+  public var source: OmniSegmentKit.OSGEvent.Source
+  @objc public var location: Swift.String?
+  @objc public var locationTitle: Swift.String?
+  @objc public var products: [OmniSegmentKit.OSGProduct]?
+  @objc public var currencyCode: Swift.String?
+  @objc public var transactionId: Swift.String?
+  @objc public var transactionRevenue: Foundation.NSNumber?
+  @objc public var transactionTax: Swift.String?
+  @objc public var transactionShipping: Swift.String?
+  @objc public var transactionCouponCode: Swift.String?
+  @objc public var label: [Swift.String : Any]?
+  @objc public var value: Swift.String?
+  public init(from data: [Swift.String : Any])
+  public func appendAttribute(_ key: Swift.String, value: Any)
+  public func appendAttributes(_ attrs: [Swift.String : Any])
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func setCategory(_ category: OmniSegmentKit.OSGEvent.Category?)
+  #endif
+  public func changeHitType(to type: OmniSegmentKit.OSGEvent.HitType)
+  @objc deinit
+}
+extension OmniSegmentKit.OSGEvent {
+  @objc public static func appOpen() -> OmniSegmentKit.OSGEvent
+  @objc public static func appUnsubscribe() -> OmniSegmentKit.OSGEvent
+  @objc public static func productImpression(_ products: [OmniSegmentKit.OSGProduct]) -> OmniSegmentKit.OSGEvent
+  @objc public static func productClicked(_ products: [OmniSegmentKit.OSGProduct]) -> OmniSegmentKit.OSGEvent
+  @objc public static func addToWishlist(_ products: [OmniSegmentKit.OSGProduct]) -> OmniSegmentKit.OSGEvent
+  @objc public static func addToCart(_ products: [OmniSegmentKit.OSGProduct]) -> OmniSegmentKit.OSGEvent
+  @objc public static func removeFromCart(_ products: [OmniSegmentKit.OSGProduct]) -> OmniSegmentKit.OSGEvent
+  @objc public static func checkout(_ products: [OmniSegmentKit.OSGProduct]) -> OmniSegmentKit.OSGEvent
+  @objc(purchaseWithTransactionId:revenue:products:) public static func purchase(_ transactionId: Swift.String, revenue: Foundation.NSNumber, products: [OmniSegmentKit.OSGProduct]) -> OmniSegmentKit.OSGEvent
+  @objc(refundWithTransactionId:revenue:products:) public static func refund(_ transactionId: Swift.String, revenue: Foundation.NSNumber, products: [OmniSegmentKit.OSGProduct]) -> OmniSegmentKit.OSGEvent
+  @objc public static func completeRegistration(label: [Swift.String : Any]) -> OmniSegmentKit.OSGEvent
+  @objc public static func search(label: [Swift.String : Any]) -> OmniSegmentKit.OSGEvent
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc(customWithAction:value:) public static func custom(action: Swift.String, value: Swift.String? = nil) -> OmniSegmentKit.OSGEvent
+  #endif
+}
+@available(iOS 13, *)
+extension WebKit.WKWebViewConfiguration {
+  @_Concurrency.MainActor @preconcurrency public func addOmniSegmentContentController()
+}
+@_inheritsConvenienceInitializers @available(iOS 13, *)
+@objc(OSGWebViewConfigurationExtension) public class OSGWebViewConfigurationExtension : ObjectiveC.NSObject {
+  @objc public static func addOmniSegmentContentController(_ configuration: WebKit.WKWebViewConfiguration)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@available(iOS 13, *)
+extension OmniSegmentKit.OSGBannerContentStatus : Swift.Equatable {}
+@available(iOS 13, *)
+extension OmniSegmentKit.OSGBannerContentStatus : Swift.Hashable {}
+@available(iOS 13, *)
+extension OmniSegmentKit.OSGBannerContentStatus : Swift.RawRepresentable {}
+@available(iOS 13, *)
+extension OmniSegmentKit.OSGBannerContentErrorCode : Swift.Equatable {}
+@available(iOS 13, *)
+extension OmniSegmentKit.OSGBannerContentErrorCode : Swift.Hashable {}
+@available(iOS 13, *)
+extension OmniSegmentKit.OSGBannerContentErrorCode : Swift.RawRepresentable {}
+extension OmniSegmentKit.OSGEventSource : Swift.Equatable {}
+extension OmniSegmentKit.OSGEventSource : Swift.Hashable {}
+extension OmniSegmentKit.OSGEventSource : Swift.RawRepresentable {}
+extension OmniSegmentKit.OSGEventHitType : Swift.Equatable {}
+extension OmniSegmentKit.OSGEventHitType : Swift.Hashable {}
+extension OmniSegmentKit.OSGEventHitType : Swift.RawRepresentable {}
+extension OmniSegmentKit.OSGEventAction : Swift.Equatable {}
+extension OmniSegmentKit.OSGEventAction : Swift.Hashable {}
+extension OmniSegmentKit.OSGEventAction : Swift.RawRepresentable {}
+extension OmniSegmentKit.OSGEventCategory : Swift.Equatable {}
+extension OmniSegmentKit.OSGEventCategory : Swift.Hashable {}
+extension OmniSegmentKit.OSGEventCategory : Swift.RawRepresentable {}
