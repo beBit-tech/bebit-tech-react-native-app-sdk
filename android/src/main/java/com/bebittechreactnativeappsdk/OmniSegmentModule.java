@@ -29,6 +29,12 @@ import com.bebittech.omnisegment.OSGEvent;
 public class OmniSegmentModule extends BebitTechReactNativeAppSdkSpec {
   public static final String NAME = "BebitTechReactNativeAppSdk";
 
+  /**
+   * The version of this React Native package. The native Android SDK reads this field by
+   * reflection and sends it as {@code bebit-rn-sdk-version}. Do not rename the class or the field.
+   */
+  public static final String SDK_VERSION = BuildConfig.SDK_VERSION;
+
   public OmniSegmentModule(ReactApplicationContext reactContext) {
     super(reactContext);
   }

@@ -14,9 +14,19 @@ Pod::Spec.new do |s|
   s.platforms    = { :ios => "13.0" }
   s.source       = { :path => '.' }
 
-  s.source_files = "ios/**/*.{h,m,mm,swift}"
+  s.source_files = "ios/*.{h,m,mm,swift}"
 
-  s.dependency 'OmniSegmentKit', '~> 1.0.10'
+  # The native iOS SDK ships inside this package. CocoaPods Trunk stopped accepting new versions
+  # on 2026-12-02, so the package can no longer depend on the OmniSegmentKit pod.
+  # To update the framework, run scripts/update-ios-sdk.sh <version>.
+  s.vendored_frameworks = "ios/Frameworks/OmniSegmentKit.xcframework"
+  s.frameworks = "AdSupport", "WebKit"
+
+  # +[BebitTechReactNativeAppSdk sdkVersion] returns this value to the native iOS SDK.
+  sdk_version_xcconfig = {
+    "GCC_PREPROCESSOR_DEFINITIONS" => "$(inherited) OSG_RN_SDK_VERSION=#{package["version"]}",
+  }
+  s.pod_target_xcconfig = sdk_version_xcconfig
 
   # Use install_modules_dependencies helper to install the dependencies if React Native version >=0.71.0.
   # See https://github.com/facebook/react-native/blob/febf6b7f33fdb4904669f99d795eba4c0f95d7bf/scripts/cocoapods/new_architecture.rb#L79.
@@ -29,12 +39,12 @@ Pod::Spec.new do |s|
     # Don't install the dependencies when we run `pod install` in the old architecture.
     if ENV['RCT_NEW_ARCH_ENABLED'] == '1' then
       s.compiler_flags = folly_compiler_flags + " -DRCT_NEW_ARCH_ENABLED=1"
-      s.pod_target_xcconfig = {
+      s.pod_target_xcconfig = sdk_version_xcconfig.merge({
           "HEADER_SEARCH_PATHS" => "\"$(PODS_ROOT)/boost\"",
           "OTHER_CPLUSPLUSFLAGS" => "-DFOLLY_NO_CONFIG -DFOLLY_MOBILE=1 -DFOLLY_USE_LIBCPP=1",
           "CLANG_CXX_LANGUAGE_STANDARD" => "c++17",
           'SWIFT_INSTALL_OBJC_HEADER' => 'YES',
-      }
+      })
       s.dependency "React-Codegen"
       s.dependency "RCT-Folly"
       s.dependency "RCTRequired"
